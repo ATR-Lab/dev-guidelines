@@ -55,7 +55,7 @@ Android projects follow the Gradle layout (`app/src/main/kotlin/...`, `app/src/t
 - Compose-friendly settings: `FunctionNaming`, `LongParameterList` and `MagicNumber` ignore `@Composable` functions; `UnusedPrivateMember` ignores `@Preview` functions.
 - `ForbiddenComment` allows `TODO` and `FIXME` and blocks only `STOPSHIP`.
 
-We do not use the `detekt-formatting` plugin: it wraps ktlint 0.50.0, an old release whose rules differ from ktlint 1.8. Run ktlint itself instead.
+We do not use the `detekt-formatting` plugin: it wraps ktlint 0.50.0, an old release whose rules differ from ktlint 2.0. Run ktlint itself instead.
 
 > [!NOTE]
 > detekt 1.23.8 is the current stable release (Feb. 21, 2025). Its [compatibility table](https://detekt.dev/docs/1.23.8/introduction/compatibility/) lists Kotlin 2.0.21, so code that uses newer language features may not parse. detekt 2.0 is in alpha; check its release notes before you switch.
@@ -73,7 +73,7 @@ Ubuntu 24.04 (both tools need Java; we tested with Java 21):
 ```bash
 sudo apt install openjdk-21-jre-headless
 # ktlint: a self-contained launcher from the official GitHub release
-curl -fsSLO https://github.com/ktlint/ktlint/releases/download/1.8.0/ktlint
+curl -fsSLO https://github.com/ktlint/ktlint/releases/download/2.0.0/ktlint
 chmod +x ktlint && sudo mv ktlint /usr/local/bin/
 # detekt: the command-line jar from the official GitHub release
 curl -fsSLO https://github.com/detekt/detekt/releases/download/v1.23.8/detekt-cli-1.23.8-all.jar
@@ -135,7 +135,7 @@ jobs:
           java-version: 21
       - name: ktlint
         run: |
-          curl -fsSLO https://github.com/ktlint/ktlint/releases/download/1.8.0/ktlint
+          curl -fsSLO https://github.com/ktlint/ktlint/releases/download/2.0.0/ktlint
           chmod +x ktlint
           ./ktlint "**/src/**/*.kt" "**/*.kts"
       - name: detekt
@@ -159,4 +159,4 @@ jobs:
 - [Documentation](documentation.md#docstrings-per-language): KDoc comments
 - ktlint [rules](https://ktlint.github.io/ktlint/1.8.0/rules/standard/), detekt [rule sets](https://detekt.dev/docs/1.23.8/rules/complexity/)
 
-<sub>Last reviewed: Sept. 30, 2026 · Sources checked on that date · [Suggest a change](https://github.com/ATR-Lab/dev-guidelines/issues/new)</sub>
+<sub>Last reviewed: Dec. 21, 2026 · Sources checked on that date · [Suggest a change](https://github.com/ATR-Lab/dev-guidelines/issues/new)</sub>
