@@ -63,7 +63,7 @@ echo 'export PATH="$(brew --prefix node@24)/bin:$PATH"' >> ~/.zshrc
 Ubuntu 24.04, with nvm (one of the options on the [Node.js download page](https://nodejs.org/en/download)):
 
 ```bash
-curl -o- https://raw.githubusercontent.com/nvm-sh/nvm/v0.40.8/install.sh | bash
+curl -o- https://raw.githubusercontent.com/nvm-sh/nvm/v0.42.0/install.sh | bash
 . "$HOME/.nvm/nvm.sh"   # or open a new terminal
 nvm install 24
 ```
@@ -136,4 +136,4 @@ jobs:
 - [atr-dashboard](https://github.com/ATR-Lab/atr-dashboard): one of the lab's public web projects
 - typescript-eslint [shared configs](https://typescript-eslint.io/users/configs/), ESLint [configuration files](https://eslint.org/docs/latest/use/configure/configuration-files), Prettier [options](https://prettier.io/docs/options), TypeScript [tsconfig reference](https://www.typescriptlang.org/tsconfig/)
 
-<sub>Last reviewed: Nov. 9, 2026 · Sources checked on that date · [Suggest a change](https://github.com/ATR-Lab/dev-guidelines/issues/new)</sub>
+<sub>Last reviewed: Dec. 28, 2026 · Sources checked on that date · [Suggest a change](https://github.com/ATR-Lab/dev-guidelines/issues/new)</sub>
