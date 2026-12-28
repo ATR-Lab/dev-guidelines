@@ -31,7 +31,7 @@ Coding agents can read a repo, run commands and write code. Used well, they spee
 
 ## Set up a repo for agents
 
-- Add `AGENTS.md` at the root (start from the [template](../templates/AGENTS.template.md)) and a `CLAUDE.md` containing only `@AGENTS.md`. Both Claude Code and Codex then read the same instructions ([Documentation](documentation.md#agentsmd-and-claudemd) explains why).
+- Add `AGENTS.md` at the root (start from the [template](../templates/AGENTS.template.md)) and a `CLAUDE.md` containing only `@AGENTS.md`. Both Claude Code and Codex then read the same instructions ([Documentation](documentation.md#agentsmd-and-claudemd) explains why). Claude Code v2.1.277 and later reads `AGENTS.md` directly when a repo has no `CLAUDE.md`; once a `CLAUDE.md` exists it reads that file instead, so the `@AGENTS.md` import keeps both in step and also covers sessions that can't read `AGENTS.md` directly ([Claude Code memory](https://code.claude.com/docs/en/memory#agents-md)).
 - In `AGENTS.md`, list the exact build, test and lint commands, the safety rules for the robot and what is off limits (for example, `config/limits.yaml` changes need a human reviewer).
 - Use the tool's permission settings so it asks before running commands that change files outside the repo, install software or use the network. Don't give an agent credentials it doesn't need.
 - Protect the default branch ([Git and GitHub](git-and-github.md#protected-default-branches)), so even a mistaken push cannot land there.
@@ -84,4 +84,4 @@ Agents must never invent results, data or citations. Check that every reference 
 - [Research standards](https://github.com/ATR-Lab/getting-started-atr-lab/blob/master/research/standards.md) and [lab safety guide](https://github.com/ATR-Lab/getting-started-atr-lab/blob/master/lab-rules/safety.md) in Getting started
 - Tool docs: [Claude Code memory and CLAUDE.md](https://code.claude.com/docs/en/memory), [Codex and AGENTS.md](https://learn.chatgpt.com/docs/agent-configuration/agents-md)
 
-<sub>Last reviewed: Nov. 5, 2026 · Sources checked on that date · [Suggest a change](https://github.com/ATR-Lab/dev-guidelines/issues/new)</sub>
+<sub>Last reviewed: Dec. 28, 2026 · Sources checked on that date · [Suggest a change](https://github.com/ATR-Lab/dev-guidelines/issues/new)</sub>
